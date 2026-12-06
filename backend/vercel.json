@@ -1,0 +1,1 @@
+{ "buildCommand": "npm run build && mkdir -p api/build && cp dist/api.js api/build/api.js", "functions": { "api/index.js": { "includeFiles": "build/**" } }, "rewrites": [{ "source": "/(.*)", "destination": "/api" }] }

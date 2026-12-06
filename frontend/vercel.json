@@ -1,0 +1,1 @@
+{ "rewrites": [ { "source": "/v1/(.*)", "destination": "https://upload-api-alpha.vercel.app/v1/$1" }, { "source": "/health/(.*)", "destination": "https://upload-api-alpha.vercel.app/health/$1" }, { "source": "/((?!assets/).*)", "destination": "/index.html" } ] }

@@ -1,0 +1,4 @@
+test
+fixtures
+coverage
+src/*.test.ts

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+coverage/
+.data/
+.env
+*.log
+.DS_Store
+tmp/
+playwright-report/
+test-results/
+.vite/
+frontend/.storybook-out/
