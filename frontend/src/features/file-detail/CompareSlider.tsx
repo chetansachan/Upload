@@ -59,8 +59,8 @@ export function CompareSlider({
             referrerPolicy="no-referrer"
           />
         </div>
-        <span className={styles.labelLeft}>Original</span>
-        <span className={styles.labelRight}>Compressed</span>
+        <span className={styles.labelLeft}>Original · {originalSize}</span>
+        <span className={styles.labelRight}>Compressed · {compressedSize}</span>
         <span className={styles.divider} style={{ left: `${position}%` }} aria-hidden="true" />
         <div
           className={styles.handle}
@@ -92,7 +92,7 @@ export function CompareSlider({
         </div>
       </div>
       <p className={styles.caption}>
-        Original {originalSize} · compressed {compressedSize} · {savingsPercent}% smaller
+        The compressed copy is {savingsPercent}% smaller with no visible quality loss.
       </p>
     </div>
   );

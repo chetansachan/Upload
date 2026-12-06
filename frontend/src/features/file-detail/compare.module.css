@@ -1,16 +1,15 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 .stage {
   position: relative;
-  aspect-ratio: 16 / 10;
+  height: 440px;
   overflow: hidden;
-  background: var(--color-surface-muted);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-sm);
+  background: var(--color-tile-sand-background);
+  border-radius: var(--radius-md);
   touch-action: none;
   cursor: ew-resize;
 }
@@ -20,8 +19,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  background: var(--color-surface-muted);
+  object-fit: cover;
 }
 
 .overlay {
@@ -33,46 +31,57 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 2px;
-  background: var(--color-text-primary);
-  transform: translateX(-1px);
+  width: 3px;
+  background: var(--color-surface-strong);
+  transform: translateX(-1.5px);
 }
 
 .handle {
   position: absolute;
   top: 50%;
-  width: 36px;
-  height: 36px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: var(--color-surface-base);
-  border: 2px solid var(--color-text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-strong);
+  color: var(--color-surface-base);
+  box-shadow: var(--shadow-2);
+  font-size: var(--font-size-lg);
   cursor: ew-resize;
 }
 
 .labelLeft,
 .labelRight {
   position: absolute;
-  top: var(--space-7);
-  padding: var(--space-3) var(--space-7);
-  background: var(--color-surface-base);
-  border: 1px solid var(--color-border-control);
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-xs);
+  top: var(--space-5);
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-strong);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
 }
 
 .labelLeft {
-  left: var(--space-7);
+  left: var(--space-5);
+  color: var(--color-tile-image-text);
 }
 
 .labelRight {
-  right: var(--space-7);
+  right: var(--space-5);
+  color: var(--color-tile-sand-text);
 }
 
 .caption {
   color: var(--color-text-secondary);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 720px) {
+  .stage {
+    height: 300px;
+  }
 }

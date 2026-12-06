@@ -25,7 +25,7 @@ describe('file detail integration', () => {
 
     await waitFor(
       () => {
-        expect(screen.getByTestId('file-status')).toHaveTextContent('Done');
+        expect(screen.getByTestId('file-status')).toHaveTextContent('Ready');
       },
       { timeout: 8_000 },
     );
@@ -63,7 +63,7 @@ describe('file detail integration', () => {
 
     await waitFor(
       () => {
-        expect(screen.getByTestId('file-status')).toHaveTextContent('Failed');
+        expect(screen.getByTestId('file-status')).toHaveTextContent('Needs attention');
       },
       { timeout: 8_000 },
     );
