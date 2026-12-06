@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { DatabaseIcon, ServerIcon, StackIcon, SyncIcon } from '@primer/octicons-react';
-import { Button, Card, EmptyState, Skeleton } from '../../design-system/components/ui';
+import { Button, Card, Chip, EmptyState, Skeleton } from '../../design-system/components/ui';
 import { useToast } from '../../design-system/components/toast';
 import { api } from '../../lib/api/client';
 import { problemMessage } from '../../lib/api/problem';
@@ -55,16 +55,23 @@ export function AdminPage() {
         ) : health.data ? (
           <ul className={styles.health}>
             {Object.entries(health.data.checks).map(([dependency, ok]) => (
-              <li key={dependency} className={ok ? styles.healthy : styles.unhealthy}>
-                <span aria-hidden="true">{ok ? '●' : '○'}</span>
+              <li key={dependency} className={styles.healthItem}>
+                <span aria-hidden="true" className={ok ? styles.dotOk : styles.dotBad}>
+                  ●
+                </span>
                 <span className={styles.capitalize}>{dependency}</span>
-                <span className="small">{ok ? 'ok' : 'degraded'}</span>
+                <Chip tone={ok ? 'ok' : 'bad'}>{ok ? 'ok' : 'degraded'}</Chip>
               </li>
             ))}
-            <li className={health.data.status === 'ok' ? styles.healthy : styles.unhealthy}>
-              <span aria-hidden="true">●</span>
+            <li className={styles.healthItem}>
+              <span
+                aria-hidden="true"
+                className={health.data.status === 'ok' ? styles.dotOk : styles.dotBad}
+              >
+                ●
+              </span>
               <span>Overall</span>
-              <span className="small">{health.data.status}</span>
+              <Chip tone={health.data.status === 'ok' ? 'ok' : 'bad'}>{health.data.status}</Chip>
             </li>
           </ul>
         ) : (

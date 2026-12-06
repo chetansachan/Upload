@@ -2,9 +2,10 @@ import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { FileIcon } from '@primer/octicons-react';
-import { Button, Card, EmptyState, Skeleton } from '../../design-system/components/ui';
+import { Button, Card, EmptyState, FileTile, Skeleton } from '../../design-system/components/ui';
 import { api } from '../../lib/api/client';
 import type { Page, FileSummary } from '../../lib/api/types';
+import { fileTile } from '../../lib/file-tile';
 import { useUsageQuery } from '../../lib/query/files';
 import { formatBytes, formatRelative, middleEllipsis } from '../../lib/format';
 import { QuotaMeter } from '../shared/QuotaMeter';
@@ -94,13 +95,19 @@ export function UsagePage() {
             <EmptyState icon={<FileIcon size={20} />} title="No files yet" />
           ) : (
             <ul className={styles.largest}>
-              {breakdown.largest.map((file) => (
-                <li key={file.id}>
-                  <Link to={`/files/${file.id}`}>{middleEllipsis(file.originalName, 38)}</Link>
-                  <span className="small muted">{formatBytes(file.sizeBytes)}</span>
-                  <span className="small muted">{formatRelative(file.createdAt)}</span>
-                </li>
-              ))}
+              {breakdown.largest.map((file) => {
+                const tile = fileTile(file.detectedMime, file.originalName, file.status);
+                return (
+                  <li key={file.id}>
+                    <FileTile label={tile.label} tone={tile.tone} />
+                    <span className={styles.largestName}>
+                      <Link to={`/files/${file.id}`}>{middleEllipsis(file.originalName, 38)}</Link>
+                      <span className="small muted">{formatRelative(file.createdAt)}</span>
+                    </span>
+                    <span className="small muted">{formatBytes(file.sizeBytes)}</span>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </Card>

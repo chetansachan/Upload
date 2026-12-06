@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { FileIcon, StopIcon } from '@primer/octicons-react';
+import { StopIcon } from '@primer/octicons-react';
 import { Link } from 'react-router-dom';
-import { Button, ProgressBar } from '../../design-system/components/ui';
+import { Button, FileTile, ProgressBar } from '../../design-system/components/ui';
+import { fileTile } from '../../lib/file-tile';
 import { formatBytes, formatEta, formatSpeed } from '../../lib/format';
 import { useFileQuery } from '../../lib/query/files';
 import type { UploadRecord } from '../../lib/uploads/store';
@@ -42,16 +43,15 @@ export function UploadItem({
   const showProgress = record.status === 'uploading' || retrying || record.status === 'queued';
   const isImage = (file?.type ?? record.type).startsWith('image/');
   const serverFailed = isAccepted && serverFile?.status === 'failed';
+  const tile = fileTile(file?.type ?? record.type, record.name, serverFailed ? 'failed' : undefined);
 
   return (
     <li className={styles.item} data-testid="upload-item" data-status={status}>
       <div className={styles.thumb} aria-hidden="true">
         {previewUrl && isImage ? (
           <img src={previewUrl} alt="" className={styles.thumbImage} />
-        ) : isImage ? (
-          <FileIcon size={18} />
         ) : (
-          <FileIcon size={18} />
+          <FileTile className={styles.tile} label={tile.label} tone={tile.tone} />
         )}
       </div>
       <div className={styles.body}>

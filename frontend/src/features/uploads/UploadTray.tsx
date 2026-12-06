@@ -43,7 +43,7 @@ export function UploadTray() {
           aria-hidden="true"
           style={
             {
-              background: `conic-gradient(var(--color-surface-raised) ${aggregate}%, rgba(10, 10, 10, 0.08) ${aggregate}%)`,
+              background: `conic-gradient(var(--color-surface-base) ${aggregate}%, var(--color-surface-track) ${aggregate}%)`,
             } as CSSProperties
           }
         >

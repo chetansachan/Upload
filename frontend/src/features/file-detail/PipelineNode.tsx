@@ -6,7 +6,7 @@ import { useReducedMotion } from '../../motion/primitives';
 import { dur, ease } from '../../motion/tokens';
 import { formatCountdown } from '../../lib/format';
 import { serverClock } from '../../lib/format/clock';
-import { Button } from '../../design-system/components/ui';
+import { Button, Chip, type ChipTone } from '../../design-system/components/ui';
 import type { PipelineNode as PipelineNodeData } from '../../lib/pipeline/buildPipelineGraph';
 import styles from './pipeline.module.css';
 
@@ -28,6 +28,16 @@ const STATUS_TEXT: Record<PipelineNodeData['status'], string> = {
   failed: 'Failed',
   skipped: 'Skipped',
   canceled: 'Canceled',
+};
+
+const STATUS_TONE: Record<PipelineNodeData['status'], ChipTone> = {
+  pending: 'muted',
+  processing: 'run',
+  retrying: 'run',
+  done: 'ok',
+  failed: 'bad',
+  skipped: 'muted',
+  canceled: 'muted',
 };
 
 function useCountdown(nextRetryAt: string | null | undefined): number | null {
@@ -104,7 +114,9 @@ export function PipelineNode({
       </div>
       <div className={styles.body}>
         <span className={styles.title}>{node.label}</span>
-        <span className={styles.status}>{STATUS_TEXT[node.status]}</span>
+        <Chip tone={STATUS_TONE[node.status]} className={styles.statusChip}>
+          {STATUS_TEXT[node.status]}
+        </Chip>
         {node.attempts > 0 && node.status !== 'done' ? (
           <span className={styles.attempts}>
             Attempt {node.attempts} of {node.maxAttempts}

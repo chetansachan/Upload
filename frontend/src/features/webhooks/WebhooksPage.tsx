@@ -10,7 +10,7 @@ import {
   TrashIcon,
   WebhookIcon,
 } from '@primer/octicons-react';
-import { Button, Card, EmptyState, Input, Skeleton } from '../../design-system/components/ui';
+import { Button, Card, Chip, EmptyState, Input, Skeleton } from '../../design-system/components/ui';
 import { Dialog } from '../../design-system/components/overlays';
 import { useToast } from '../../design-system/components/toast';
 import { ApiError, api } from '../../lib/api/client';
@@ -70,7 +70,15 @@ function Deliveries({ endpoint }: { endpoint: WebhookEndpoint }) {
               <td>{new Date(delivery.createdAt).toLocaleString()}</td>
               <td className="mono">{delivery.eventId.slice(0, 12)}…</td>
               <td>{delivery.attempt}</td>
-              <td>{delivery.status}</td>
+              <td>
+                <Chip
+                  tone={
+                    delivery.status === 'success' ? 'ok' : delivery.status === 'failed' ? 'bad' : 'run'
+                  }
+                >
+                  {delivery.status}
+                </Chip>
+              </td>
               <td>{delivery.statusCode ?? '—'}</td>
               <td>{delivery.durationMs !== null ? `${delivery.durationMs} ms` : '—'}</td>
               <td>
@@ -182,12 +190,12 @@ export function WebhooksPage() {
                   <div className={styles.endpointInfo}>
                     <code className={styles.url}>{endpoint.url}</code>
                     <div className={styles.endpointMeta}>
-                      <span className={endpoint.isActive ? 'success-text' : 'warning-text'}>
+                      <Chip tone={endpoint.isActive ? 'ok' : 'muted'}>
                         {endpoint.isActive ? 'Active' : 'Disabled'}
-                      </span>
+                      </Chip>
                       <span className="muted small">Events: {endpoint.events.join(', ')}</span>
                       {endpoint.consecutiveFailures > 0 ? (
-                        <span className="warning-text small">{endpoint.consecutiveFailures} consecutive failures</span>
+                        <Chip tone="bad">{endpoint.consecutiveFailures} consecutive failures</Chip>
                       ) : null}
                     </div>
                   </div>
@@ -245,7 +253,7 @@ export function WebhooksPage() {
 
       <Card>
         <h2>Verify signatures</h2>
-        <p className="muted">
+        <p className={styles.sectionCopy}>
           Every delivery includes <code>X-Signature: t=&lt;unix&gt;,v1=&lt;hex HMAC-SHA256(secret, &quot;t.body&quot;)&gt;</code>{' '}
           and <code>X-Event-Id</code>. Reject stale timestamps and compare in constant time.
         </p>

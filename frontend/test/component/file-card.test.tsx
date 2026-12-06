@@ -15,7 +15,7 @@ describe('FileCard', () => {
     const file = makeFile({ name: 'report.pdf', mime: 'application/pdf', size: 2048, status: 'done' });
     renderWithProviders(<FileCard file={file} />);
     expect(screen.getByRole('link', { name: /report.pdf, done/i })).toHaveAttribute('href', `/files/${file.id}`);
-    expect(screen.getByText('Done')).toBeInTheDocument();
+    expect(screen.getByText('Ready')).toBeInTheDocument();
     expect(screen.getByText(/2 KB/)).toBeInTheDocument();
   });
 

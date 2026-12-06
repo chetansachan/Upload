@@ -8,8 +8,8 @@ import {
   SyncIcon,
   XCircleIcon,
 } from '@primer/octicons-react';
-import clsx from 'clsx';
 import type { ReactNode } from 'react';
+import { Chip, type ChipTone } from '../../design-system/components/ui';
 import ui from '../../design-system/components/ui.module.css';
 
 export type AnyStatus =
@@ -26,24 +26,24 @@ export type AnyStatus =
 
 interface StatusMeta {
   label: string;
-  tone: 'muted' | 'info' | 'success' | 'danger' | 'warning';
+  tone: ChipTone;
   icon: (props: { size?: number; className?: string }) => ReactNode;
   spin?: boolean;
 }
 
 const META: Record<string, StatusMeta> = {
-  pending: { label: 'Queued', tone: 'muted', icon: ClockIcon },
-  processing: { label: 'Processing', tone: 'info', icon: SyncIcon, spin: true },
-  retrying: { label: 'Retrying', tone: 'warning', icon: SyncIcon, spin: true },
-  done: { label: 'Done', tone: 'success', icon: CheckIcon },
-  failed: { label: 'Failed', tone: 'danger', icon: XCircleIcon },
+  pending: { label: 'Queued', tone: 'run', icon: ClockIcon },
+  processing: { label: 'Processing', tone: 'run', icon: SyncIcon, spin: true },
+  retrying: { label: 'Retrying', tone: 'run', icon: SyncIcon, spin: true },
+  done: { label: 'Ready', tone: 'ok', icon: CheckIcon },
+  failed: { label: 'Needs attention', tone: 'bad', icon: XCircleIcon },
   canceled: { label: 'Canceled', tone: 'muted', icon: StopIcon },
   cancelled: { label: 'Canceled', tone: 'muted', icon: StopIcon },
   skipped: { label: 'Skipped', tone: 'muted', icon: SkipIcon },
-  rejected: { label: 'Rejected', tone: 'danger', icon: ShieldXIcon },
+  rejected: { label: 'Rejected', tone: 'bad', icon: ShieldXIcon },
   deleted: { label: 'Deleted', tone: 'muted', icon: StopIcon },
-  error: { label: 'Failed', tone: 'danger', icon: AlertIcon },
-  infected: { label: 'Infected', tone: 'danger', icon: ShieldXIcon },
+  error: { label: 'Failed', tone: 'bad', icon: AlertIcon },
+  infected: { label: 'Infected', tone: 'bad', icon: ShieldXIcon },
 };
 
 export function StatusBadge({
@@ -66,11 +66,11 @@ export function StatusBadge({
       : meta.label);
 
   return (
-    <span className={clsx(ui.badge, ui[`badge${meta.tone[0]?.toUpperCase()}${meta.tone.slice(1)}`])}>
+    <Chip tone={meta.tone}>
       <span aria-hidden="true" className={meta.spin ? ui.spinner : undefined}>
         <Icon size={12} />
       </span>
       {text}
-    </span>
+    </Chip>
   );
 }

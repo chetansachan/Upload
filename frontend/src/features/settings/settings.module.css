@@ -1,8 +1,10 @@
 .profile {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: var(--space-10);
-  margin: var(--space-9) 0 var(--space-11);
+  gap: var(--space-7);
+  margin: var(--space-7) 0 var(--space-9);
+  padding-bottom: var(--space-7);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .profile dt {
@@ -11,8 +13,9 @@
 }
 
 .profile dd {
-  margin: var(--space-3) 0 0;
-  font-weight: 600;
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
   overflow-wrap: anywhere;
 }
 
@@ -23,29 +26,40 @@
 .linkRow {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-10);
+  gap: var(--space-8);
   align-items: center;
+  margin-top: var(--space-5);
+}
+
+.linkRow a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  font-size: var(--font-size-sm);
 }
 
 .preferenceGrid {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
-  margin-top: var(--space-9);
+  gap: 0;
+  margin-top: var(--space-5);
 }
 
 .selectRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-10);
-  padding: var(--space-8) 0;
-  border-bottom: 1px solid var(--color-border-default);
+  gap: var(--space-8);
+  min-height: 64px;
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  flex-wrap: wrap;
 }
 
 .preferenceLabel {
   display: block;
-  font-weight: 600;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
 }
 
 .preferenceHint {
@@ -53,4 +67,9 @@
   color: var(--color-text-secondary);
   font-size: var(--font-size-xs);
   max-width: 52ch;
+  margin-top: var(--space-1);
+}
+
+.selectRow > :last-child {
+  min-width: 180px;
 }

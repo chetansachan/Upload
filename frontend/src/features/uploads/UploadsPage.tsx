@@ -20,7 +20,7 @@ export function UploadsPage() {
             {counts.uploading} uploading · {counts.accepted} processing · {counts.failed} failed
           </p>
         </div>
-        <Button variant="ghost" onClick={() => uploadManager.clearFinished()} disabled={records.length === 0}>
+        <Button variant="secondary" onClick={() => uploadManager.clearFinished()} disabled={records.length === 0}>
           Clear finished
         </Button>
       </header>

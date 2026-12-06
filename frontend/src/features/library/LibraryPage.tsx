@@ -214,10 +214,12 @@ export function LibraryPage() {
     <div className="page">
       <header className="page-header">
         <div>
-          <h1>Library</h1>
+          <h1>Files</h1>
           <p className="page-subtitle">Every file you own, with live processing status.</p>
         </div>
-        <Link to="/uploads">Uploads</Link>
+        <Link to="/uploads" className="btn">
+          Uploads
+        </Link>
       </header>
 
       <section className={styles.toolbar} aria-label="File filters">
@@ -328,7 +330,7 @@ export function LibraryPage() {
           ))}
         </div>
       ) : query.isError ? (
-        <Card>
+        <Card className={styles.errorCard}>
           <p role="alert" className="error-text">
             Could not load files. {query.error instanceof Error ? query.error.message : ''}
           </p>

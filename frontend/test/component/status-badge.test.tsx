@@ -10,8 +10,8 @@ describe('StatusBadge', () => {
 
     for (const [status, label] of [
       ['processing', 'Processing'],
-      ['done', 'Done'],
-      ['failed', 'Failed'],
+      ['done', 'Ready'],
+      ['failed', 'Needs attention'],
       ['canceled', 'Canceled'],
       ['skipped', 'Skipped'],
       ['rejected', 'Rejected'],
