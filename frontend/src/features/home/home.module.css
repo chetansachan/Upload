@@ -1,105 +1,131 @@
 .top {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--space-10);
+  align-items: stretch;
+}
+
+.storage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.storageLink {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  font-size: var(--font-size-xs);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-8);
-  align-items: start;
+  padding: var(--space-4) var(--space-9);
+  border-radius: var(--radius-banner);
+  background: var(--color-status-bad-background);
 }
 
-.dropCard {
+.bannerText {
+  color: var(--color-status-bad-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.bannerLink {
+  flex: none;
+  color: var(--color-status-bad-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.rows {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-  background: var(--color-surface-strong);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-2);
-}
-
-.cardTitle {
-  font-size: var(--font-size-2xl);
-  font-weight: 650;
-  letter-spacing: -0.015em;
-  color: var(--color-text-primary);
-}
-
-.queueNote {
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-xs);
-}
-
-.usageLink {
-  margin-top: var(--space-4);
-  font-size: var(--font-size-xs);
-}
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
-.processingList {
   list-style: none;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-strong);
-  box-shadow: var(--shadow-1);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  text-decoration: none;
   overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.processingItem {
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1.6fr) auto auto auto;
-  align-items: center;
-  gap: var(--space-5);
-  padding: var(--space-4) var(--space-6);
-  border-bottom: 1px solid var(--color-border-default);
-  transition: background var(--motion-duration-instant) ease;
+.name:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
 }
 
-.processingItem:hover {
-  background: var(--color-surface-muted);
-}
-
-.processingItem:last-child {
-  border-bottom: 0;
-}
-
-.fileIcon {
-  display: inline-flex;
+.meta {
   color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progress {
+  width: 200px;
+  flex: none;
+}
+
+.trailing {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  min-width: 132px;
+  flex: none;
 }
 
 .quiet {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-6);
-  border: 1.5px dashed var(--color-border-default);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-strong);
+  gap: var(--space-3);
+  padding: var(--space-6) 0;
   color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--space-6);
+.skeletonRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-6) 0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .top {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .processingItem {
-    grid-template-columns: 20px minmax(0, 1fr) auto;
+  .progress {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .trailing {
+    min-width: 0;
   }
 
-  .processingItem > :nth-child(3),
-  .processingItem > :nth-child(4) {
-    display: none;
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
   }
 }

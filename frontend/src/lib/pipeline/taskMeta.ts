@@ -46,6 +46,21 @@ export function taskLabel(task: string): string {
   return META[task]?.label ?? task.replaceAll('_', ' ');
 }
 
+const GERUND: Record<string, string> = {
+  scan: 'Checking for viruses',
+  inspect: 'Reading the image',
+  thumbnail: 'Making thumbnails',
+  compress: 'Making a smaller copy',
+  pdf_info: 'Reading the PDF',
+  pdf_text: 'Extracting the text',
+  pdf_preview: 'Rendering a preview',
+};
+
+/** Present-progressive label used in the "Working on now" list. */
+export function taskGerund(task: string): string {
+  return GERUND[task] ?? taskLabel(task);
+}
+
 export function taskDescription(task: string): string {
   return META[task]?.description ?? 'Processing task.';
 }

@@ -138,13 +138,15 @@ export function Dropzone({
           }}
         />
         <span className={styles.icon} aria-hidden="true">
-          <UploadIcon size={compact ? 20 : 28} />
+          <UploadIcon size={compact ? 20 : 44} />
         </span>
-        <span className={styles.title}>{title ?? (dragging ? 'Release to upload' : 'Drop files here or choose files')}</span>
+        <span className={styles.title}>{title ?? (dragging ? 'Release to upload' : 'Drop files here')}</span>
         {!compact ? (
-          <span className={styles.hint}>
-            JPEG, PNG, WebP, GIF, AVIF or PDF · up to {formatBytes(maxBytes)} each
-          </span>
+          <>
+            <span className={styles.hint}>or drag and drop</span>
+            <span className={styles.cta}>Choose files</span>
+            <span className={styles.note}>Images and PDFs · up to {formatBytes(maxBytes)} each</span>
+          </>
         ) : null}
       </label>
       {disabled && disabledReason ? (

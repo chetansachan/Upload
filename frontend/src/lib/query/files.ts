@@ -139,6 +139,18 @@ export function useActiveFilesQuery() {
   return query;
 }
 
+/**
+ * Files that need a human: anything the pipeline gave up on. Home shows this as
+ * the "needs your attention" banner and links straight to the filtered library.
+ */
+export function useAttentionFiles() {
+  return useQuery<Page<FileSummary>>({
+    queryKey: queryKeys.attentionFiles,
+    queryFn: () => api.listFiles({ status: 'failed,rejected', limit: 100 }),
+    staleTime: 15_000,
+  });
+}
+
 export function useUsageQuery(options: { enabled?: boolean } = {}) {
   return useQuery<Usage>({
     queryKey: queryKeys.usage,

@@ -4,6 +4,7 @@ export const queryKeys = {
   file: (id: string) => ['file', id] as const,
   files: (filters: FileFilters) => ['files', 'list', filters] as const,
   activeFiles: ['files', 'active'] as const,
+  attentionFiles: ['files', 'attention'] as const,
   usage: ['usage'] as const,
   signedUrl: (fileId: string, variant: string) => ['signed-url', fileId, variant] as const,
   webhooks: ['webhooks'] as const,
