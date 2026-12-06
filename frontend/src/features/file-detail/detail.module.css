@@ -66,6 +66,10 @@
   gap: var(--space-5);
 }
 
+.mainCard > [role='group'] {
+  align-self: flex-start;
+}
+
 .stage {
   position: relative;
   height: 440px;
@@ -126,16 +130,20 @@
 }
 
 .versionThumb {
+  display: block;
   height: 56px;
+  line-height: 56px;
   border-radius: var(--radius-xs);
   background: var(--color-tile-sand-background);
   color: var(--color-tile-sand-text);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  text-align: center;
   font-size: 11px;
   font-weight: var(--font-weight-bold);
   margin-bottom: var(--space-2);
+  padding: 0 var(--space-2);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .versionThumbImage {
@@ -146,6 +154,12 @@
 .versionLabel {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
+}
+
+.versionMeta {
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
 }
 
 .versionLink {

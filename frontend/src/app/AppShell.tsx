@@ -52,7 +52,7 @@ function RouteFade() {
   );
 
   return (
-    <div ref={ref}>
+    <div ref={ref} className={styles.content}>
       <Outlet />
     </div>
   );
@@ -170,11 +170,11 @@ export function AppShell() {
             </Popover>
           </div>
         </aside>
-      </UploadPickerProvider>
 
-      <main id="main" className={styles.main} tabIndex={-1}>
-        <RouteFade />
-      </main>
+        <main id="main" className={styles.main} tabIndex={-1}>
+          <RouteFade />
+        </main>
+      </UploadPickerProvider>
 
       <div id="uploads">
         <UploadTray />

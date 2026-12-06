@@ -546,12 +546,13 @@ export function FileDetailPage() {
                       {version.label.split(' ')[0]}
                     </span>
                     <span className={styles.versionLabel}>{version.label}</span>
+                    <span className={styles.versionMeta}>{version.meta}</span>
                     <button
                       type="button"
                       className={styles.versionLink}
                       onClick={() => void downloadArtifact(version.artifact)}
                     >
-                      Download · {version.meta}
+                      Download
                     </button>
                   </li>
                 ))}

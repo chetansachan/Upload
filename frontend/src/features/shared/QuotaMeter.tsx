@@ -28,7 +28,7 @@ export function QuotaMeter({ usage, compact = false }: { usage: Usage; compact?:
     <div className={clsx(styles.root, compact && styles.compact)}>
       <p className={styles.head}>
         <span className={styles.value}>{formatBytes(usage.usedBytes)}</span>
-        <span className={styles.unit}>of {formatBytes(usage.quotaBytes)} used</span>
+        <span className={styles.unit}>of {formatBytes(usage.quotaBytes)}{compact ? '' : ' used'}</span>
       </p>
       <div
         className={styles.track}
