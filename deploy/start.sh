@@ -24,7 +24,8 @@ echo "applying migrations"
 node dist/migrate-cli.js
 
 echo "starting api on 3000"
-node dist/server.js &
+# Render's PORT belongs to nginx here, so the API keeps a private port.
+PORT=3000 HOST=0.0.0.0 node dist/server.js &
 API_PID=$!
 
 echo "starting worker"
