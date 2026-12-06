@@ -2,6 +2,15 @@ import { Type } from '@sinclair/typebox';
 import type { FileRow, JobStatus } from '../../db/types';
 import { getTaskDefinition } from '../../processing/registry';
 
+export const FILE_STATUSES = [
+  'pending',
+  'processing',
+  'done',
+  'failed',
+  'rejected',
+  'deleted',
+] as const;
+
 export const FileStatusSchema = Type.Union([
   Type.Literal('pending'),
   Type.Literal('processing'),
@@ -100,7 +109,9 @@ export const ListQuerySchema = Type.Object(
   {
     limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 100, default: 20 })),
     cursor: Type.Optional(Type.String({ format: 'uuid' })),
-    status: Type.Optional(FileStatusSchema),
+    // A single status, or a comma-separated set ("pending,processing") so the
+    // console can poll everything still in flight in one request.
+    status: Type.Optional(Type.String({ pattern: '^[a-z]+(,[a-z]+)*$' })),
   },
   { additionalProperties: false },
 );

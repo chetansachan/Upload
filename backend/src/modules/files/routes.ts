@@ -5,6 +5,7 @@ import { enqueueTask } from '../../queues/producers';
 import { createDownloadUrl } from '../downloads/service';
 import { performUpload } from './upload.pipeline';
 import {
+  FILE_STATUSES,
   FileDetailSchema,
   FileListSchema,
   FileParamsSchema,
@@ -92,7 +93,20 @@ export const filesRoutes: FastifyPluginAsyncTypebox = async (app) => {
     },
     async (request) => {
       const { limit = 20, cursor, status } = request.query;
-      const result = await listFiles(app.db, request.user.sub, { limit, cursor, status });
+      const statuses = status
+        ?.split(',')
+        .map((value) => value.trim())
+        .filter(Boolean);
+      for (const value of statuses ?? []) {
+        if (!FILE_STATUSES.includes(value as (typeof FILE_STATUSES)[number])) {
+          throw Errors.badRequest('INVALID_STATUS', `Unknown file status "${value}"`);
+        }
+      }
+      const result = await listFiles(app.db, request.user.sub, {
+        limit,
+        cursor,
+        statuses: statuses?.length ? statuses : undefined,
+      });
       return { items: result.items.map(fileResponse), nextCursor: result.nextCursor };
     },
   );

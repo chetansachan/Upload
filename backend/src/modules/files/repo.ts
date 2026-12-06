@@ -95,7 +95,7 @@ export async function getOwnedFileIncludingDeleted(
 export interface ListFilesOptions {
   limit: number;
   cursor?: string;
-  status?: string;
+  statuses?: string[];
 }
 
 export async function listFiles(
@@ -109,7 +109,9 @@ export async function listFiles(
     .where('owner_id', '=', ownerId)
     .where('status', '!=', 'deleted');
 
-  if (options.status) query = query.where('status', '=', options.status as FileRow['status']);
+  if (options.statuses?.length) {
+    query = query.where('status', 'in', options.statuses as FileRow['status'][]);
+  }
   if (options.cursor) query = query.where('id', '<', options.cursor);
 
   const rows = await query.orderBy('id', 'desc').limit(options.limit + 1).execute();
