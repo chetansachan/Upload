@@ -1,34 +1,38 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
   min-width: 0;
 }
 
 .head {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.label {
-  font-weight: 600;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-primary);
+  gap: var(--space-2);
+  min-width: 0;
 }
 
 .value {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.unit {
   color: var(--color-text-secondary);
-  font-size: var(--font-size-xs);
-  font-weight: 500;
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .track {
   position: relative;
-  height: 8px;
-  background: rgba(10, 10, 10, 0.06);
-  border: 1px solid var(--color-border-default);
+  height: 10px;
+  background: var(--color-surface-track);
   border-radius: var(--radius-xl);
   overflow: hidden;
 }
@@ -36,13 +40,9 @@
 .used {
   position: absolute;
   inset: 0 auto 0 0;
-  background: var(--color-surface-raised);
+  background: var(--color-surface-base);
   border-radius: var(--radius-xl);
   transition: width var(--motion-duration-base) var(--motion-ease-standard);
-}
-
-.ok {
-  background: var(--color-surface-raised);
 }
 
 .warning {
@@ -59,8 +59,8 @@
   bottom: 0;
   background: repeating-linear-gradient(
     45deg,
-    rgba(82, 82, 82, 0.4),
-    rgba(82, 82, 82, 0.4) 3px,
+    var(--color-border-default),
+    var(--color-border-default) 3px,
     transparent 3px,
     transparent 6px
   );
@@ -70,7 +70,20 @@
 .details {
   color: var(--color-text-secondary);
   font-size: var(--font-size-xs);
-  margin-top: var(--space-1);
+}
+
+.compact {
+  gap: var(--space-2);
+}
+
+.compact .value {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0;
+}
+
+.compact .unit {
+  font-size: var(--font-size-xs);
 }
 
 .compact .track {

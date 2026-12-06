@@ -26,10 +26,10 @@ export function QuotaMeter({ usage, compact = false }: { usage: Usage; compact?:
 
   return (
     <div className={clsx(styles.root, compact && styles.compact)}>
-      <div className={styles.head}>
-        <span className={styles.label}>Storage</span>
-        <span className={styles.value}>{Math.round(percent)}% used</span>
-      </div>
+      <p className={styles.head}>
+        <span className={styles.value}>{formatBytes(usage.usedBytes)}</span>
+        <span className={styles.unit}>of {formatBytes(usage.quotaBytes)} used</span>
+      </p>
       <div
         className={styles.track}
         role="progressbar"
@@ -44,8 +44,7 @@ export function QuotaMeter({ usage, compact = false }: { usage: Usage; compact?:
       </div>
       {!compact ? (
         <p className={styles.details}>
-          {formatBytes(usage.usedBytes)} of {formatBytes(usage.quotaBytes)} used ·{' '}
-          {formatBytes(usage.remainingBytes)} left
+          {formatBytes(usage.remainingBytes)} free · {Math.round(percent)}% used
           {usage.reservedBytes > 0 ? ` · ${formatBytes(usage.reservedBytes)} reserved` : ''}
         </p>
       ) : null}

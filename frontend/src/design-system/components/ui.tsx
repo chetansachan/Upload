@@ -2,6 +2,7 @@ import {
   forwardRef,
   useId,
   type ButtonHTMLAttributes,
+  type HTMLAttributes,
   type InputHTMLAttributes,
   type ReactNode,
   type SelectHTMLAttributes,
@@ -161,12 +162,17 @@ export function Card({
   children,
   className,
   as: Component = 'section',
-}: {
+  ...rest
+}: HTMLAttributes<HTMLElement> & {
   children: ReactNode;
   className?: string;
   as?: 'section' | 'article' | 'div';
 }) {
-  return <Component className={clsx(styles.card, className)}>{children}</Component>;
+  return (
+    <Component className={clsx(styles.card, className)} {...rest}>
+      {children}
+    </Component>
+  );
 }
 
 export type BadgeTone = 'muted' | 'info' | 'success' | 'danger' | 'warning';
