@@ -4,7 +4,7 @@ import { signIn } from './helpers';
 test.describe('authentication', () => {
   test('signs in with the seeded account', async ({ page }) => {
     await signIn(page);
-    await expect(page.getByRole('link', { name: 'Library', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Files', exact: true })).toBeVisible();
   });
 
   test('supports a keyboard-only sign in', async ({ page }) => {
@@ -14,7 +14,7 @@ test.describe('authentication', () => {
     await page.keyboard.press('Tab');
     await page.keyboard.type('password123');
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('heading', { name: /Welcome back/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Home/ })).toBeVisible();
   });
 
   test('shows a clear error for bad credentials', async ({ page }) => {

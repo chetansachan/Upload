@@ -25,6 +25,23 @@ VITE_USE_MOCKS=false VITE_API_URL=http://localhost:3000 npm run dev
 
 `npm run build` and `npm run preview` use the same configuration; set `VITE_USE_MOCKS=true` to build a standalone demo.
 
+## The console
+
+The UI is a single-column console: a 232px sidebar (brand, nav rail, storage meter, account menu) and a routed page inside a 1128px content column. Each page is a header (h1 + one-sentence subtitle + its primary action) followed by cards with a 16px radius on the warm-paper background (`#F6F5F1`); cobalt `#2B4DE0` is reserved for primary actions, links and active states.
+
+| Screen | Structure |
+|---|---|
+| Home | drop zone + storage card, "needs attention" banner, "Working on now" with the live task name and step count, "Recent files" with retry |
+| Files | search/type/status/sort toolbar, grid or list of file cards, selection bar for bulk delete |
+| File | compare/original/compressed slider, versions grid, "What we did" summary, share card, developer details (pipeline, artifacts, metadata, JSON) |
+| Uploads | client-side queue: progress, speed/ETA, retry, cancel, pause all |
+| Webhooks / Usage / Admin / Settings | endpoints + deliveries, quota breakdown, queue health + dead letters, profile + preferences |
+
+Every file shows one of five states, from `src/lib/file-status.ts`: **Queued**, **Processing**, **Ready**, **Needs attention**, **Rejected**. Status is always text plus colour, never colour alone.
+
+The single global file input lives in the sidebar header, so the "Upload files" button on any page opens the same picker through the `UploadPicker` context, and drag-and-drop works anywhere in the window.
+
+
 ## Architecture
 
 ```
@@ -55,7 +72,7 @@ GSAP (geometry only) ──► progress glide, node pops, route fades, demo
 
 ### Two-phase status
 
-`accepted` means the server returned `202`. The UI then reads `GET /v1/files/:id` (or the active list) and only shows **Done/Failed** when the server says so. The pipeline graph exposes per-task attempts, error codes, retry countdowns, and partial results.
+`accepted` means the server returned `202`. The UI then reads `GET /v1/files/:id` (or the active list) and only shows **Ready/Needs attention** when the server says so. The pipeline graph exposes per-task attempts, error codes, retry countdowns, and partial results.
 
 ### Signed URLs
 
@@ -73,10 +90,12 @@ GSAP (geometry only) ──► progress glide, node pops, route fades, demo
 
 ## Design system
 
-- `design-system/tokens/tokens.json` → `npm run tokens` → `src/styles/tokens.css` + `src/motion/tokens.ts`.
-- Semantic aliases only; primary buttons use strong fill + raised border + inverse label.
-- `npm run contrast` verifies required pairs (≥ 4.5:1) and documents the prohibited pairs (white on raised, secondary/link on strong).
-- `npm run lint:tokens` rejects raw hex colours outside `tokens.css`; `npm run lint:motion` rejects numeric GSAP timing literals outside `src/motion/`.
+- `design-system/tokens/tokens.json` → `npm run tokens` → `src/styles/tokens.css` (CSS custom properties, plus CSS-safe easing curves) + `src/motion/tokens.ts` (GSAP timings).
+- Semantic tokens only: `surface` (page/raised/subtle/track), `text`, `border` (subtle/control/accent), `status` (ok/run/bad chips), `tile` (PNG/JPG/PDF/sand), `radius`, `size` (sidebar 232px, content 1128px, 44px touch target) and `motion.ease*`.
+- Primitives in `src/design-system/components`: `Button`, `Input`, `Select`, `Card`, `Chip`, `FileTile`, `Segmented`, `ProgressBar`, `Badge`; overlays in `overlays.tsx`; toasts in `toast.tsx`.
+- `npm run contrast` verifies 19 required pairs (≥ 4.5:1 body text, ≥ 3:1 large text and UI edges) and lists 5 prohibited pairs (for example white on the raised surface, or link text on the primary fill).
+- `npm run lint:tokens` rejects raw hex colours outside `tokens.css`; `npm run lint:motion` rejects numeric GSAP timing literals outside `src/motion/`. Both run in `npm run lint`.
+- Focus is always visible: a 3px cobalt `:focus-visible` outline on controls and cards.
 
 ## Testing
 
@@ -89,7 +108,7 @@ npm run test:integration   # MSW + processing simulator, real page flows
 npm run test:e2e           # Playwright (requires npx playwright install chromium)
 ```
 
-Current coverage: 89 unit/component tests, 8 integration tests, and Playwright specs for auth, upload lifecycle, library filters/selection, reduced motion, forced colours, and 320 px reflow.
+Current coverage: 101 unit/component/integration tests (65 unit, 28 component, 8 integration) and 10 Playwright specs for auth, the upload lifecycle, file filters and selection, reduced motion, forced colours, and 320px reflow.
 
 The mock backend (`src/mocks`) mirrors the Fastify API, validates magic bytes, enforces quota, returns signed URLs, and advances jobs through `pending → processing → done/failed` on timers. Tune it with `setSimulatorConfig({ stepMs, failTask, failCode })`.
 
@@ -112,3 +131,4 @@ Still an ask (mocked in the UI): one batch poll for active files, `thumbnailUrl`
 - API types are hand-written contract types in `src/lib/api/types.ts`; they mirror the backend and are structured so `openapi-typescript` can replace them.
 - No SSE progress stream yet; polling is isolated in `src/lib/query` so it can be swapped.
 - Library grid uses windowed loading + "Load more"; the list view is virtualized with TanStack Virtual.
+- The console has no global search: the Files screen owns search, type/status filters and sorting. Adding cross-entity search would need a backend endpoint.

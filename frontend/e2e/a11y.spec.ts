@@ -24,7 +24,7 @@ test.describe('resilience and accessibility', () => {
   test('keeps controls visible in forced-colors mode', async ({ page }) => {
     await page.emulateMedia({ forcedColors: 'active' });
     await signIn(page);
-    const button = page.locator('header button[aria-label="Upload files"]');
+    const button = page.getByTestId('upload-button').first();
     await expect(button).toBeVisible();
     const outline = await button.evaluate((element) => {
       const style = getComputedStyle(element);

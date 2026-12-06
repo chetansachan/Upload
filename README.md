@@ -35,6 +35,20 @@ VITE_USE_MOCKS=false VITE_API_URL=http://localhost:3000 npm run dev
 
 Get CORS-friendly same-origin access by pointing `VITE_API_URL=/api` and letting Vite proxy `/api → http://localhost:3000`.
 
+### The console
+
+The UI is a single-column console: a 232px sidebar (brand, Home / Files / Uploads / Webhooks / Usage / Admin / Settings, live storage meter, account menu) and a routed page in a 1128px content column on a warm-paper background. Cobalt is reserved for primary actions, links and the active nav item.
+
+| Screen | What it does |
+|---|---|
+| Home | drop zone, storage card, "file needs your attention" banner, "Working on now" with the live task and step count, "Recent files" with one-click retry |
+| Files | search, type/status filters, sorting, grid or list view, multi-select bulk delete |
+| File | compare original vs compressed, version grid, "What we did" summary, 5-minute share link, developer details (pipeline, artifacts, metadata, JSON) |
+| Uploads | client upload queue with progress, speed/ETA, pause, retry, cancel, offline handling |
+| Webhooks / Usage / Admin / Settings | deliveries and secrets, quota breakdown, queue health and dead letters, profile and preferences |
+
+Status is always text plus colour — **Queued**, **Processing**, **Ready**, **Needs attention**, **Rejected** — and every id, URL and error string is rendered as text.
+
 ## Tests
 
 ```bash
@@ -55,7 +69,7 @@ npm run build
 
 Backend: 135 unit + 7 integration + 18 security + 4 failure/recovery + 6 e2e tests (PDF test needs `poppler-utils`), plus opt-in load and ClamAV suites.
 
-Frontend: 89 unit/component + 8 integration tests, plus Playwright specs for auth, upload lifecycle, library filters, reduced motion, forced colours, and 320 px reflow.
+Frontend: 101 unit/component/integration tests (65 unit, 28 component, 8 integration) plus 10 Playwright specs for auth, the upload lifecycle, file filters and selection, reduced motion, forced colours, and 320 px reflow.
 
 ## Documentation
 

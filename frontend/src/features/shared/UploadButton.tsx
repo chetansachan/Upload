@@ -21,6 +21,7 @@ export function UploadButton({
   return (
     <Button
       {...rest}
+      data-testid="upload-button"
       variant="primary"
       icon={<UploadIcon size={16} />}
       className={clsx(className)}

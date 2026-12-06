@@ -7,7 +7,7 @@ const png = Buffer.concat([
   Buffer.alloc(2048, 7),
 ]);
 
-test('uploads a file, tracks processing, and lists it in the library', async ({ page }) => {
+test('uploads a file, tracks processing, and lists it in the file list', async ({ page }) => {
   await signIn(page);
 
   await page.locator('header input[type="file"]').setInputFiles({
@@ -19,7 +19,7 @@ test('uploads a file, tracks processing, and lists it in the library', async ({ 
   const tray = page.locator('aside[aria-label="Uploads"]');
   await expect(tray).toBeVisible();
   await expect(tray.getByText('e2e-photo.png')).toBeVisible();
-  await expect(tray.getByText('Done').first()).toBeVisible({ timeout: 20_000 });
+  await expect(tray.getByText('Ready').first()).toBeVisible({ timeout: 20_000 });
 
   await page.getByRole('link', { name: 'View all uploads' }).click();
   await expect(page.getByText('e2e-photo.png').first()).toBeVisible();
@@ -42,8 +42,8 @@ test('shows an error for a file with a disguised type', async ({ page }) => {
 
 test('supports library search and selection', async ({ page }) => {
   await signIn(page);
-  await page.getByRole('link', { name: 'Library', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Library' })).toBeVisible();
+  await page.getByRole('link', { name: 'Files', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Files' })).toBeVisible();
 
   await page.getByPlaceholder('Search by name').fill('nothing-matches-this');
   await expect(page.getByText('No files match these filters.')).toBeVisible();
