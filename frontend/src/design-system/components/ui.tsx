@@ -183,8 +183,76 @@ export function Badge({
   return <span className={clsx(styles.badge, styles[`badge${tone[0]?.toUpperCase()}${tone.slice(1)}`], className)}>{children}</span>;
 }
 
-export function Spinner({ size = 14 }: { size?: number }) {
+export type ChipTone = 'ok' | 'run' | 'bad' | 'muted';
+
+/** Status pill from the console spec: filled, 99px radius, 13px semibold. */
+export function Chip({
+  tone = 'muted',
+  children,
+  className,
+}: {
+  tone?: ChipTone;
+  children: ReactNode;
+  className?: string;
+}) {
+  return <span className={clsx('chip', `chip-${tone}`, className)}>{children}</span>;
+}
+
+export type TileTone = 'image' | 'mint' | 'pdf' | 'bad' | 'sand';
+
+/** 48px file tile: extension label on a tinted rounded square. */
+export function FileTile({
+  label,
+  tone = 'sand',
+  className,
+}: {
+  label: string;
+  tone?: TileTone;
+  className?: string;
+}) {
   return (
+    <span className={clsx('tile', `tile-${tone}`, className)} aria-hidden="true">
+      {label}
+    </span>
+  );
+}
+
+export interface SegmentedOption<T extends string> {
+  value: T;
+  label: string;
+}
+
+export function Segmented<T extends string>({
+  options,
+  value,
+  onChange,
+  label,
+  className,
+}: {
+  options: ReadonlyArray<SegmentedOption<T>>;
+  value: T;
+  onChange: (value: T) => void;
+  label: string;
+  className?: string;
+}) {
+  return (
+    <div className={clsx(styles.segmented, className)} role="group" aria-label={label}>
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          className={clsx(styles.segment, option.value === value && styles.segmentOn)}
+          aria-pressed={option.value === value}
+          onClick={() => onChange(option.value)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Spinner({ size = 14 }: { size?: number }) {  return (
     <span className={styles.spinner} aria-hidden="true">
       <SyncIcon size={size} />
     </span>
